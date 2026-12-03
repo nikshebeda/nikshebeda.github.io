@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tesla — код входу</title>
+<style>
+  body{font-family:-apple-system,system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem;color:#222;background:#fff}
+  code{display:block;word-break:break-all;background:#f3f3f3;padding:1rem;border-radius:8px;font-size:14px}
+  button{margin-top:1rem;font-size:16px;padding:.6rem 1.2rem;border-radius:8px;border:0;background:#e31937;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Вхід у Tesla</h1>
+<div id="out"></div>
+<script>
+  // The code never leaves this page: copy it and paste into the Google Sheet (Tesla → 4).
+  var p = new URLSearchParams(location.search);
+  var out = document.getElementById('out');
+  if (p.get('code')) {
+    out.innerHTML = '<p>Скопіюйте цей код і вставте в таблицю: меню <b>Tesla → 4. Вставити код</b>.</p><code id="c"></code><button id="b">Скопіювати</button>';
+    document.getElementById('c').textContent = p.get('code');
+    document.getElementById('b').onclick = function () {
+      navigator.clipboard.writeText(p.get('code')).then(function () { document.getElementById('b').textContent = 'Скопійовано ✓'; });
+    };
+  } else if (p.get('error')) {
+    out.textContent = 'Помилка Tesla: ' + p.get('error') + ' ' + (p.get('error_description') || '');
+  } else {
+    out.textContent = 'Ця сторінка показує код після входу в Tesla.';
+  }
+</script>
+</body>
+</html>
